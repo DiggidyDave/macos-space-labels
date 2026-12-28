@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app
+        run: ./build.sh
+
+      - name: Package DMG
+        run: ./make-dmg.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpaceLabels-${{ github.sha }}
+          path: build/SpaceLabels.dmg

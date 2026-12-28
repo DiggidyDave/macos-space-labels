@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Labels</title>
+<meta name="description" content="Name your macOS Spaces. See the name in the menubar, when you switch, and in Mission Control.">
+<style>
+  :root {
+    --bg: #f6f6f8; --fg: #1d1d1f; --muted: #5f6368; --card: #ffffff; --border: #e3e3e8;
+    --accent: #0a66d8; --accent-fg: #fff; --code: #eef0f4;
+    --mc-a: #6b3fa0; --mc-b: #d9542b; --mc-c: #2a7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --fg: #f2f2f4; --muted: #a0a3a8; --card: #1e1e21; --border: #2e2e33;
+      --accent: #3b8cff; --accent-fg: #fff; --code: #26272b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 16px 72px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 48px 0 12px; }
+  p.lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .button {
+    display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+    text-decoration: none; background: var(--accent); color: var(--accent-fg);
+  }
+  .button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+  .small { font-size: 14px; color: var(--muted); }
+
+  /* Mission Control illustration */
+  .mc {
+    margin: 40px 0 8px; padding: 18px 16px 14px; border-radius: 14px;
+    background: linear-gradient(135deg, #2b2f6b, #5b2a6e 55%, #1f5a46);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .thumb { text-align: center; color: #fff; font-size: 12px; }
+  .thumb .img {
+    aspect-ratio: 16 / 10; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: clamp(13px, 3.2vw, 22px); color: #fff;
+    -webkit-text-stroke: 0.6px rgba(0,0,0,.7); text-shadow: 0 1px 6px rgba(0,0,0,.5);
+    margin-bottom: 6px; overflow: hidden; white-space: nowrap;
+  }
+  .thumb:nth-child(1) .img { background: linear-gradient(160deg, var(--mc-a), #2d1b47); }
+  .thumb:nth-child(2) .img { background: linear-gradient(160deg, var(--mc-b), #5a1d10); }
+  .thumb:nth-child(3) .img { background: linear-gradient(160deg, var(--mc-c), #0f3121); }
+  .thumb:nth-child(4) .img { background: linear-gradient(160deg, #3a6fd8, #16285a); outline: 2px solid #8fb6ff; }
+  .caption { text-align: center; }
+
+  ul.features { padding: 0; list-style: none; display: grid; gap: 12px; }
+  ul.features li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  ul.features b { display: block; margin-bottom: 2px; }
+  ol li { margin-bottom: 8px; }
+  code { background: var(--code); padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  pre code { padding: 0; background: none; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Space Labels</h1>
+  <p class="lede">Name your macOS Spaces. See the name in the menubar, when you switch, and in Mission Control.</p>
+
+  <div class="actions">
+    <a class="button" href="https://github.com/DiggidyDave/macos-space-labels/releases/latest/download/SpaceLabels.dmg">Download for macOS</a>
+    <a class="button secondary" href="https://github.com/DiggidyDave/macos-space-labels">View on GitHub</a>
+  </div>
+  <p class="small">Free · macOS 13 or later · Apple Silicon and Intel</p>
+
+  <div class="mc" aria-hidden="true">
+    <div class="thumb"><div class="img">Main</div>Desktop 1</div>
+    <div class="thumb"><div class="img">Personal</div>Desktop 2</div>
+    <div class="thumb"><div class="img">Project A</div>Desktop 3</div>
+    <div class="thumb"><div class="img"></div>Desktop 4</div>
+  </div>
+  <p class="small caption">Names on the Mission Control thumbnails (illustration).</p>
+
+  <h2>What it does</h2>
+  <ul class="features">
+    <li><b>Menubar</b>Shows <code>Space: Main</code> for the space you're on, updating the moment you switch.</li>
+    <li><b>Switch label</b>The name appears in large text when you arrive on a space, then fades after 0.75 s (configurable), or as soon as you click, scroll or type.</li>
+    <li><b>Mission Control</b>Each space's name is shown on its thumbnail in the Spaces bar.</li>
+    <li><b>Quick rename</b>Click the menubar item → <i>Rename This Space…</i>, or press <code>⌃⌥N</code> from anywhere.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Open <code>SpaceLabels.dmg</code> and drag <b>Space Labels</b> to Applications.</li>
+    <li>Open it. The first time, macOS blocks it because it isn't notarized yet: go to
+      <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+    <li>Optional: in the app's menu, turn on <i>Launch at Login</i>, and choose
+      <i>Allow Keypress to Dismiss Label…</i> if you want typing to hide the label.</li>
+  </ol>
+  <p class="small">Prefer the terminal? This removes the download quarantine flag instead of step 2:</p>
+  <pre><code>xattr -dr com.apple.quarantine "/Applications/Space Labels.app"</code></pre>
+
+  <h2>How it works</h2>
+  <p>Each space gets a transparent, click-through window with its name. On spaces you're not looking at it stays visible, so macOS draws it into that space's Mission Control thumbnail; on the space you're on, it fades out shortly after you arrive. macOS has no public Spaces API, so the app uses a few undocumented system calls (like yabai and similar tools), which is also why it isn't on the App Store.</p>
+
+  <footer>
+    <a href="https://github.com/DiggidyDave/macos-space-labels/releases">All releases</a> ·
+    <a href="https://github.com/DiggidyDave/macos-space-labels/issues">Report an issue</a>
+  </footer>
+</main>
+</body>
+</html>
