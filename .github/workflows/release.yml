@@ -11,12 +11,11 @@ permissions:
 jobs:
   release:
     runs-on: macos-15
-    env:
-      # Optional: add these repository secrets to ship a signed + notarized build.
-      #   MACOS_CERTIFICATE_P12       base64 of the "Developer ID Application" .p12
-      #   MACOS_CERTIFICATE_PASSWORD  password for that .p12
-      #   SIGN_IDENTITY               e.g. "Developer ID Application: Your Name (TEAMID)"
-      #   NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD (app-specific password)
+    # Optional: add these repository secrets to ship a signed + notarized build.
+    #   MACOS_CERTIFICATE_P12       base64 of the "Developer ID Application" .p12
+    #   MACOS_CERTIFICATE_PASSWORD  password for that .p12
+    #   SIGN_IDENTITY               e.g. "Developer ID Application: Your Name (TEAMID)"
+    #   NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD (app-specific password)
     steps:
       - uses: actions/checkout@v4
 
