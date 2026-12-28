@@ -60,22 +60,35 @@ private final class LabelView: NSView {
             string = makeString(text, size: fontSize)
         }
         attributed = string
+        outline = makeOutline(text, size: fontSize)
         needsDisplay = true
         let size = string.size()
-        let padding = fontSize * 0.3 // room for the shadow
+        let padding = fontSize * 0.3 // room for the outline and shadow
         return NSSize(width: ceil(size.width + padding * 2), height: ceil(size.height + padding * 2))
     }
 
+    private var outline = NSAttributedString()
+
     private func makeString(_ text: String, size: CGFloat) -> NSAttributedString {
+        NSAttributedString(string: text, attributes: [
+            .font: NSFont.systemFont(ofSize: size, weight: .heavy),
+            .foregroundColor: NSColor.white,
+        ])
+    }
+
+    /// Stroke-only copy drawn underneath the fill. System font glyphs are built from
+    /// overlapping contours, so stroking the fill directly draws lines *inside* letters.
+    /// Drawing a thick stroke first and the fill on top hides those inner lines and
+    /// leaves only the outer half of the stroke visible.
+    private func makeOutline(_ text: String, size: CGFloat) -> NSAttributedString {
         let shadow = NSShadow()
         shadow.shadowColor = NSColor.black.withAlphaComponent(0.55)
         shadow.shadowBlurRadius = size * 0.12
         shadow.shadowOffset = .zero
         return NSAttributedString(string: text, attributes: [
             .font: NSFont.systemFont(ofSize: size, weight: .heavy),
-            .foregroundColor: NSColor.white,
             .strokeColor: NSColor.black.withAlphaComponent(0.85),
-            .strokeWidth: -2.5, // negative = fill and stroke
+            .strokeWidth: 5, // positive = stroke only; % of font size, half of it shows outside
             .shadow: shadow,
         ])
     }
@@ -83,6 +96,7 @@ private final class LabelView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         let size = attributed.size()
         let point = NSPoint(x: (bounds.width - size.width) / 2, y: (bounds.height - size.height) / 2)
+        outline.draw(at: point)
         attributed.draw(at: point)
     }
 }

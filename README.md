@@ -14,8 +14,7 @@ A small menubar app for naming macOS Spaces.
 
 Get the latest `SpaceLabels.dmg` from the [project page](https://diggidydave.github.io/macos-space-labels/)
 or [Releases](https://github.com/DiggidyDave/macos-space-labels/releases/latest), then drag the app to
-Applications. Builds aren't notarized yet, so the first launch needs
-**System Settings → Privacy & Security → Open Anyway**.
+Applications. Releases are signed with a Developer ID and notarized by Apple.
 
 ## Build & run
 
@@ -33,8 +32,17 @@ Push a version tag and CI builds the DMG and publishes a GitHub Release:
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-Every push to `main` also builds a DMG as a workflow artifact. To ship signed and notarized
-builds, add the repository secrets listed at the top of `.github/workflows/release.yml`.
+Every push to `main` also builds an (ad-hoc signed) DMG as a workflow artifact. Releases are
+signed and notarized using the repository secrets listed at the top of
+`.github/workflows/release.yml`; without them the release is unsigned.
+
+To build a signed, notarized DMG locally (needs the Developer ID certificate in your keychain
+and a `notarytool store-credentials` profile):
+
+```sh
+export SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=space-labels-notary
+./build.sh && ./make-dmg.sh
+```
 
 ## How it works
 

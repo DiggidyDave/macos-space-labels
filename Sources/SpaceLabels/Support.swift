@@ -10,6 +10,17 @@ struct NameStore {
         nonmutating set { UserDefaults.standard.set(newValue, forKey: defaultsKey) }
     }
 
+    /// Copies settings saved under the pre-0.1.1 bundle identifier, once.
+    static func migrateLegacySettings() {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: "migratedLegacySettings") == nil else { return }
+        defaults.set(true, forKey: "migratedLegacySettings")
+        guard let legacy = UserDefaults(suiteName: "local.spacelabels.SpaceLabels") else { return }
+        for key in ["spaceNames", "labelDuration"] where defaults.object(forKey: key) == nil {
+            if let value = legacy.object(forKey: key) { defaults.set(value, forKey: key) }
+        }
+    }
+
     func name(for key: String) -> String? { names[key] }
 
     func setName(_ name: String?, for key: String) {

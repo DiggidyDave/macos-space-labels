@@ -37,6 +37,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSPo
     // MARK: - Lifecycle
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        NameStore.migrateLegacySettings()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let menu = NSMenu()
         menu.delegate = self

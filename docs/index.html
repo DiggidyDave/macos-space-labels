@@ -94,13 +94,10 @@
   <h2>Install</h2>
   <ol>
     <li>Open <code>SpaceLabels.dmg</code> and drag <b>Space Labels</b> to Applications.</li>
-    <li>Open it. The first time, macOS blocks it because it isn't notarized yet: go to
-      <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+    <li>Open it. It's signed and notarized by Apple, so it opens like any other app.</li>
     <li>Optional: in the app's menu, turn on <i>Launch at Login</i>, and choose
       <i>Allow Keypress to Dismiss Label…</i> if you want typing to hide the label.</li>
   </ol>
-  <p class="small">Prefer the terminal? This removes the download quarantine flag instead of step 2:</p>
-  <pre><code>xattr -dr com.apple.quarantine "/Applications/Space Labels.app"</code></pre>
 
   <h2>How it works</h2>
   <p>Each space gets a transparent, click-through window with its name. On spaces you're not looking at it stays visible, so macOS draws it into that space's Mission Control thumbnail; on the space you're on, it fades out shortly after you arrive. macOS has no public Spaces API, so the app uses a few undocumented system calls (like yabai and similar tools), which is also why it isn't on the App Store.</p>
