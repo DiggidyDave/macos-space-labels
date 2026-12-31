@@ -33,16 +33,9 @@ git tag v0.2.0 && git push origin v0.2.0
 ```
 
 Every push to `main` also builds an (ad-hoc signed) DMG as a workflow artifact. Releases are
-signed and notarized using the repository secrets listed at the top of
-`.github/workflows/release.yml`; without them the release is unsigned.
-
-To build a signed, notarized DMG locally (needs the Developer ID certificate in your keychain
-and a `notarytool store-credentials` profile):
-
-```sh
-export SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=space-labels-notary
-./build.sh && ./make-dmg.sh
-```
+signed with a Developer ID and notarized. See [RELEASING.md](RELEASING.md) for the full
+process: GitHub secrets, certificate renewal, notarization credentials, local signed builds
+and troubleshooting.
 
 ## How it works
 
